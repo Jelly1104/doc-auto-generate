@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  # FastAPI 백엔드
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_PORT=8000
+    volumes:
+      - ./requirement/features:/app/requirement/features
+      - ./requirement/templates:/app/requirement/templates
+    command: >
+      python -m uvicorn 
+      scripts.doc_auto_generation.server_v03:app 
+      --host 0.0.0.0 --port 8000 --reload
+
+  # Next.js 프론트엔드
+  web:
+    build:
+      context: ./src/web
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - api
+    command: npm run dev
