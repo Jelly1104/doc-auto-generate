@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>doc-auto-generation 문서/코드 데모</title>
+  <style>
+    :root {
+      --bg-start: #0f62fe;
+      --bg-mid: #5bc0f8;
+      --bg-end: #eef3ff;
+      --text-main: #0b1b3f;
+      --card-bg: #ffffff;
+      --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      --accent: #0f62fe;
+      --accent-ghost: #eef3ff;
+      --danger: #d32f2f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 50%, var(--bg-end) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: var(--text-main);
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      width: 960px;
+      max-width: 100%;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 8px; }
+    p.desc { margin: 0 0 16px; color: #3a4560; }
+    label { display: block; margin: 12px 0 6px; font-weight: 700; }
+    textarea, input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #f9fbff;
+    }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .actions { margin: 16px 0; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .primary { background: var(--accent); color: #fff; }
+    .ghost { background: var(--accent-ghost); color: var(--text-main); }
+    .results { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .file-card { background: #f7f9ff; border: 1px solid #e0e8ff; border-radius: 12px; padding: 12px; }
+    .file-card h4 { margin: 0 0 6px; font-size: 15px; }
+    .file-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .error { color: var(--danger); margin-top: 8px; font-weight: 600; }
+    .output { white-space: pre-wrap; background: #0b1021; color: #e6edf3; padding: 12px; border-radius: 10px; min-height: 120px; overflow-x: auto; }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>doc-auto-generation 문서/코드 데모</h1>
+    <p class="desc">템플릿 기반 문서 자동 생성</p>
+
+    <div class="grid">
+      <div><label for="featureName">기능명</label><input id="featureName" value="doc-auto-generation" /></div>
+      <div><label for="targetUser">대상 사용자</label><input id="targetUser" value="AI PX" /></div>
+      <div><label for="summary">한 줄 요약</label><textarea id="summary" rows="2">템플릿 기반 문서 자동 생성</textarea></div>
+      <div><label for="background">배경</label><textarea id="background" rows="2">최소 입력으로 9종 문서 자동화</textarea></div>
+    </div>
+    <label for="scenarios">핵심 시나리오</label>
+    <textarea id="scenarios" rows="2">단일 요청으로 PRD~TDD 생성</textarea>
+    <label for="success">성공 기준</label>
+    <textarea id="success" rows="2">1회 요청으로 모든 문서 생성</textarea>
+
+    <div class="actions">
+      <button class="primary" onclick="run()">문서 생성</button>
+      <button class="ghost" onclick="downloadAll()">전체 다운로드</button>
+      <button class="ghost" onclick="clearResults()">초기화</button>
+    </div>
+    <div id="error" class="error"></div>
+    <div id="output" class="output">(응답이 여기 표시됩니다)</div>
+    <div id="files" class="results"></div>
+    <p><a href="/dev/index.html">← 목록으로</a></p>
+  </div>
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+# Ver02 사용자 입력 템플릿
+# 이 파일을 복사하여 requirement/user_inputs/ 폴더에 저장 후 수정하세요
+
+# ==========================================
+# 필수 입력 (Required)
+# ==========================================
+
+app_name: "앱 이름"
+
+one_liner: "한 줄 설명 (30자 이내)"
+
+# 문제 정의
+problem:
+  user_pain:
+    - "사용자 불편 1"
+    - "사용자 불편 2"
+    - "사용자 불편 3"
+
+  existing_alternatives_limit: |
+    현재 대안(경쟁사, 기존 방법)의 한계점
+    예: "유튜브는 영상이 길고, 매번 검색해야 함"
+
+# 타깃 사용자
+target:
+  primary:
+    age: "연령대 (예: 30대)"
+    job: "직업 (예: 사무직)"
+    context: "사용 맥락 (예: 점심시간 1시간)"
+    digital_skill: "디지털 숙련도 (초급/중급/고급)"
+    pain_point: "주요 고민"
+
+  motivation: |
+    이 앱을 사용하려는 동기
+
+# 기능 (우선순위 구분)
+features:
+  must_have:
+    - name: "필수 기능 1"
+      description: "상세 설명"
+      success_criteria: "성공 조건 (예: 10초 이내 결과 표시)"
+
+    - name: "필수 기능 2"
+      description: "상세 설명"
+      success_criteria: "성공 조건"
+
+    - name: "필수 기능 3"
+      description: "상세 설명"
+      success_criteria: "성공 조건"
+
+  nice_to_have:
+    - name: "선택 기능 1"
+      description: "상세 설명"
+      priority_reason: "우선순위 근거 (예: 바이럴 마케팅 효과)"
+
+# 제약사항
+constraints:
+  platform: "플랫폼 (Android/iOS/Web/크로스플랫폼)"
+  budget: "예산 (예: 2000만원)"
+  timeline: "목표 일정 (예: 3개월)"
+  tech:
+    framework: "프레임워크 (예: Flutter, React Native)"
+    backend: "백엔드 (예: Firebase, Node.js)"
+    others:
+      - "기타 제약사항 (예: 자체 서버 없음)"
+
+# ==========================================
+# 선택 입력 (Optional)
+# ==========================================
+
+business:
+  revenue_model: |
+    수익 모델 설명
+    예:
+    - 기본 무료 (광고 없음)
+    - 프리미엄 구독: 월 4,900원
+
+  competitors:
+    - name: "경쟁사 A"
+      strength: "강점"
+      weakness: "약점"
+
+    - name: "경쟁사 B"
+      strength: "강점"
+      weakness: "약점"
+
+  differentiation: |
+    우리 앱의 차별점
+    예: "10분 이내 초단시간 운동에 특화"
+
+  success_metrics:
+    - name: "DAU"
+      target: "10,000"
+      timeline: "출시 후 6개월"
+      definition: "일 활성 사용자 수"
+
+    - name: "주간 운동 완료율"
+      target: "60%"
+      timeline: "출시 후 3개월"
+      definition: "주 1회 이상 운동 완료한 사용자 비율"
+
+# 검증 필요 가설
+hypotheses:
+  - content: "검증할 가설 1 (예: 직장인들이 점심시간에 운동할 의향이 있다)"
+    validation: "검증 방법 (예: 설문조사, 랜딩페이지 테스트)"
+    priority: "높음/중간/낮음"
+
+  - content: "검증할 가설 2"
+    validation: "검증 방법"
+    priority: "중간"
+
+# 추가 메모
+notes: |
+  자유 형식으로 추가 정보 작성
+  예:
+  - 초기에는 운동 콘텐츠 10~15개로 시작
+  - 마케팅: 인스타그램 릴스, 직장인 커뮤니티 타겟

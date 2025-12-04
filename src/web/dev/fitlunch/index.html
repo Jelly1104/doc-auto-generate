@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLunch - 점심 10분 운동</title>
+  <style>
+    :root { --bg1: #0f9b8e; --bg2: #54d2d2; --card: rgba(255,255,255,0.9); --ink: #0c1b33; --muted: #4a607a; --accent: #0f9b8e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, var(--bg1), var(--bg2)); color: var(--ink); min-height: 100vh; display: flex; justify-content: center; padding: 32px 16px 64px; }
+    .shell { width: min(1100px, 100%); background: var(--card); border-radius: 18px; box-shadow: 0 25px 60px rgba(0,0,0,0.12); padding: 28px; backdrop-filter: blur(6px); }
+    header { display:flex; justify-content: space-between; gap:12px; align-items:center; flex-wrap:wrap; }
+    h1 { margin: 0; font-size: 26px; letter-spacing:-0.5px; }
+    .pill { background: rgba(15,155,142,0.1); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+    .controls { margin: 18px 0 10px; display:flex; gap:12px; flex-wrap:wrap; }
+    select, button, input { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(12,27,51,0.12); background: #fff; min-width: 160px; }
+    button.primary { background: var(--accent); color: #fff; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(15,155,142,0.25); transition: transform 0.1s ease, box-shadow 0.1s ease; }
+    button.primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(15,155,142,0.32); }
+    button.secondary { background: #eef3f9; color: var(--ink); cursor: pointer; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-top:10px; }
+    .card { background: #fff; border-radius: 14px; padding: 16px; border:1px solid rgba(12,27,51,0.08); display:flex; flex-direction:column; gap:10px; }
+    .card h3 { margin:0; }
+    .tagline { color: var(--muted); font-size: 14px; }
+    .exercise { display:flex; justify-content: space-between; align-items:flex-start; padding:6px 0; border-bottom:1px dashed #e5ecf5; }
+    .exercise:last-child { border-bottom:none; }
+    .log-box { margin-top:18px; background:#0c1b33; color:#e9f5ff; padding:14px; border-radius:12px; font-size:14px; }
+    .histories { margin-top:16px; background:#f4faf9; border:1px solid rgba(15,155,142,0.18); border-radius:14px; padding:12px; }
+    .history-item { padding:8px 10px; border-bottom:1px solid rgba(12,27,51,0.06); }
+    .history-item:last-child { border-bottom:none; }
+    .alert { color:#d14343; font-weight:600; }
+    @media (max-width: 640px) { header { flex-direction:column; align-items:flex-start; } .controls { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>FitLunch 점심 10분 운동 데모</h1>
+        <div class="tagline">PRD·SDD 기반 API에 연결된 간단한 루틴 뷰어 & 기록 저장</div>
+      </div>
+      <span class="pill">사무실 맨몸 루틴</span>
+    </header>
+
+    <section class="controls">
+      <select id="duration">
+        <option value="">모든 루틴</option>
+        <option value="10">10분 루틴</option>
+        <option value="15">15분 루틴</option>
+        <option value="20">20분 루틴</option>
+      </select>
+      <input id="calories" type="number" placeholder="소모 칼로리 (선택)" min="0" step="10" />
+      <button class="primary" id="refresh">루틴 불러오기</button>
+      <button class="secondary" id="reset">입력 초기화</button>
+    </section>
+
+    <div id="routines" class="grid"></div>
+
+    <div class="histories" id="historyBox" hidden>
+      <strong>최근 운동 기록</strong>
+      <div id="historyList"></div>
+    </div>
+
+    <div class="log-box" id="log">준비됨. 루틴을 선택해 시작하세요.</div>
+  </div>
+
+  <script type="module" src="./index.js"></script>
+</body>
+</html>
